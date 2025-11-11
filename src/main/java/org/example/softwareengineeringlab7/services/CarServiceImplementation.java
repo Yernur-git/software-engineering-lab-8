@@ -6,9 +6,8 @@ import org.example.softwareengineeringlab7.repositories.CarRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
-import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -40,9 +39,13 @@ public class CarServiceImplementation implements CarService {
     @Override
     public List<CarDTO> getAllCars() {
         List<Car> cars = carRepository.findAll();
-        return cars.stream()
-                .map(this::toDto)
-                .collect(Collectors.toList());
+        List<CarDTO> carDtoList = new ArrayList<>();
+
+        for (Car car : cars) {
+            carDtoList.add(toDto(car));
+        }
+
+        return carDtoList;
     }
 
     @Override
@@ -65,7 +68,7 @@ public class CarServiceImplementation implements CarService {
     @Override
     public CarDTO updateCar(Long id, CarDTO carDto) {
         CarDTO checkCar = getCarById(id);
-        if (Objects.isNull(checkCar)) {
+        if ((checkCar) == null) {
             return null;
         }
 
@@ -79,7 +82,7 @@ public class CarServiceImplementation implements CarService {
     @Override
     public boolean deleteCar(Long id) {
         CarDTO checkCar = getCarById(id);
-        if (Objects.isNull(checkCar)) {
+        if ((checkCar) == null) {
             return false;
         }
 
